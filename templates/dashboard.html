@@ -1,0 +1,180 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Equipment Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+<div class="shell">
+
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark small">ER</span>
+            Equipment Tracker
+        </a>
+
+        <form method="post" action="{{ url_for('auth.logout') }}">
+            <button class="quiet" type="submit">Sign out</button>
+        </form>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">EYEROV · R&D OPERATIONS</p>
+                <h1>Equipment overview</h1>
+                <p class="muted">
+                    Track equipment availability and keep your team in sync.
+                </p>
+            </div>
+
+            <button class="primary" id="addBtn">
+                ＋ Add equipment
+            </button>
+        </section>
+
+        <section class="stats">
+            <article class="stat">
+                <span>Total equipment</span>
+                <strong id="totalCount">0</strong>
+            </article>
+
+            <article class="stat">
+                <span>Available</span>
+                <strong id="availableCount">0</strong>
+            </article>
+
+            <article class="stat">
+                <span>In use</span>
+                <strong id="inUseCount">0</strong>
+            </article>
+
+            <article class="stat">
+                <span>Maintenance</span>
+                <strong id="maintenanceCount">0</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-heading">
+                <div>
+                    <h2>Equipment inventory</h2>
+                    <p class="muted">
+                        Manage the equipment registered in your workspace.
+                    </p>
+                </div>
+
+                <span class="live"><i></i> Live sync enabled</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Equipment name</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="equipmentRows">
+                        <tr>
+                            <td colspan="4" class="empty">
+                                Loading equipment…
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- Add / Edit Equipment Dialog -->
+
+<dialog id="equipmentDialog">
+
+    <form id="equipmentForm">
+
+        <div class="dialog-head">
+            <div>
+                <p class="eyebrow">INVENTORY</p>
+                <h2 id="dialogTitle">Add equipment</h2>
+            </div>
+
+            <button type="button" class="icon-btn" id="closeBtn"
+                    aria-label="Close">×</button>
+        </div>
+
+        <input type="hidden" id="equipmentId">
+
+        <!-- Equipment Name -->
+        <label>
+            Equipment name
+            <input
+                id="equipmentName"
+                maxlength="120"
+                required
+                placeholder="e.g. Underwater Robot"
+            >
+        </label>
+
+        <!-- Equipment Type Dropdown -->
+        <label>
+            Equipment type
+
+            <select id="equipmentType" required>
+                <option value="">Select equipment type</option>
+                <option value="Robotics">Robotics</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Hardware">Hardware</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Sensors">Sensors</option>
+                <option value="Other">Other</option>
+            </select>
+        </label>
+
+        <!-- Equipment Status Dropdown -->
+        <label>
+            Status
+
+            <select id="equipmentStatus">
+                <option>Available</option>
+                <option>In Use</option>
+                <option>Maintenance</option>
+            </select>
+        </label>
+
+        <div class="dialog-actions">
+
+            <button type="button" class="quiet" id="cancelBtn">
+                Cancel
+            </button>
+
+            <button class="primary" type="submit">
+                Save equipment
+            </button>
+
+        </div>
+
+        <p class="form-error" id="formError"></p>
+
+    </form>
+
+</dialog>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+</body>
+</html>

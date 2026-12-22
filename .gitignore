@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+.venv/
+
+# Environment variables and secrets
+.env
+
+# Database
+data/*.db
+
+# Editor and operating system files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Flask instance folder
+instance/
